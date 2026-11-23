@@ -43,7 +43,7 @@ export default function FeaturedProjectsSection() {
 
       {/* Background Intercalado Átomo React */}
       <div 
-        className="absolute inset-0 pointer-events-none opacity-[0.05] bg-[url('/react-logo.png')] bg-no-repeat bg-fixed bg-center" 
+        className="absolute inset-0 pointer-events-none opacity-[0.04] bg-[url('/assets/reactatom.gif')] bg-no-repeat bg-fixed bg-center" 
         style={{ backgroundSize: '40%' }}
       />
       
@@ -64,8 +64,8 @@ export default function FeaturedProjectsSection() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {featuredProjects.slice(0, 6).map((project, index) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-6">
+          {featuredProjects.slice(0, 4).map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
           ))}
         </div>
@@ -296,12 +296,12 @@ function ProjectCard({ project, index }: ProjectCardProps) {
 
         {/* Business Result / Impacto do Projeto */}
         {project.businessResult && (
-          <div className="mb-3.5 p-2.5 rounded-lg bg-[#F59E0B]/10 border border-[#F59E0B]/30 shadow-[0_0_12px_rgba(245,158,11,0.1)]">
-            <p className="text-[11px] font-bold text-[#F59E0B] mb-1 flex items-center gap-1.5 font-mono">
+          <div className="mb-3.5 p-2.5 rounded-lg bg-amber-50 dark:bg-[#F59E0B]/10 border border-amber-200 dark:border-[#F59E0B]/30 shadow-sm dark:shadow-[0_0_12px_rgba(245,158,11,0.1)]">
+            <p className="text-[11px] font-bold text-[#B45309] dark:text-[#F59E0B] mb-1 flex items-center gap-1.5 font-mono">
               <TrendingUp className="w-3.5 h-3.5 shrink-0" />
               <span>Impacto Comercial / ROI:</span>
             </p>
-            <p className="text-xs text-[#E2E8F0] font-medium leading-snug">
+            <p className="text-xs text-slate-800 dark:text-[#E2E8F0] font-medium leading-snug">
               {project.businessResult}
             </p>
           </div>

@@ -31,7 +31,7 @@ export default function TemplateStockSection() {
 
       {/* Background Intercalado Átomo React */}
       <div 
-        className="absolute inset-0 pointer-events-none opacity-[0.05] bg-[url('/react-logo.png')] bg-no-repeat bg-fixed bg-center" 
+        className="absolute inset-0 pointer-events-none opacity-[0.04] bg-[url('/assets/reactatom.gif')] bg-no-repeat bg-fixed bg-center" 
         style={{ backgroundSize: '40%' }}
       />
       <div className="container px-6 relative z-10" ref={ref}>
@@ -52,18 +52,19 @@ export default function TemplateStockSection() {
             Em média R$ 40,00 por template
           </div>
           
-          <div className="mt-6 flex justify-center">
-            <motion.div 
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="relative inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-gradient-to-r from-primary/20 to-purple-500/20 border border-primary/50 text-foreground font-bold shadow-[0_0_15px_rgba(0,209,255,0.3)]"
+          <div className="mt-8 flex flex-col items-center justify-center gap-4 text-center">
+            <p className="text-xl sm:text-2xl md:text-3xl font-extrabold text-foreground tracking-tight max-w-2xl">
+              Tenha acesso aos meus projetos e repositórios comerciais por apenas <span className="text-[#F59E0B] drop-shadow-[0_0_15px_rgba(245,158,11,0.5)]">UM CAFÉ!</span>
+            </p>
+            <a
+              href="https://wa.me/5535984688884?text=Ol%C3%A1%20Yan!%20Quero%20ter%20acesso%20aos%20seus%20projetos%20comerciais."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-[#F59E0B] to-[#D97706] text-[#030712] font-black text-base sm:text-lg shadow-[0_0_30px_rgba(245,158,11,0.45)] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer group"
             >
-              <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
-              </span>
-              LOGO MAIS 100 PROJETOS!!!! E AGENTES DE IA AUTOMAÇÕES COM N8N!
-            </motion.div>
+              <span className="text-2xl group-hover:rotate-12 transition-transform">☕</span>
+              <span>CAFÉ — Quero Acesso Comercial</span>
+            </a>
           </div>
         </motion.div>
 

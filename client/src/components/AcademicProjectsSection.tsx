@@ -2,8 +2,9 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { academicProjects, academicSkillCategories, type AcademicProject } from "@/data/academicProjects";
-import { GraduationCap, Github, ExternalLink, CheckCircle2, Code2, Sparkles, Wrench } from "lucide-react";
+import { GraduationCap, Github, ExternalLink, CheckCircle2, Code2, Sparkles, Wrench, ArrowRight } from "lucide-react";
 import { Button } from "./ui/button";
+import { Link } from "wouter";
 
 export default function AcademicProjectsSection() {
   const ref = useRef(null);
@@ -136,39 +137,54 @@ export default function AcademicProjectsSection() {
 
               {/* Action Buttons */}
               <div className="flex gap-2.5 pt-4 border-t border-border/60 mt-auto">
-                {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1"
-                  >
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="w-full text-xs h-9 hover:border-primary/50 group/btn"
-                    >
-                      <Github className="w-3.5 h-3.5 mr-1.5 group-hover/btn:rotate-12 transition-transform" />
-                      Repositório GitHub
-                    </Button>
-                  </a>
-                )}
-
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+                {project.isInternalLink && project.liveUrl ? (
+                  <Link href={project.liveUrl} className="w-full">
                     <Button
                       variant="default"
                       size="sm"
-                      className="text-xs h-9 px-3 group/btn"
-                      title="Ver projeto online"
+                      className="w-full text-xs h-9 font-bold bg-gradient-to-r from-[#00D2FF] to-[#F59E0B] text-[#030712] hover:opacity-90 shadow-[0_0_15px_rgba(0,210,255,0.3)] group/btn flex items-center justify-center gap-1.5 cursor-pointer"
                     >
-                      <ExternalLink className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform" />
+                      <span>Acessar Acervo de Exercícios</span>
+                      <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
                     </Button>
-                  </a>
+                  </Link>
+                ) : (
+                  <>
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1"
+                      >
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="w-full text-xs h-9 hover:border-primary/50 group/btn"
+                        >
+                          <Github className="w-3.5 h-3.5 mr-1.5 group-hover/btn:rotate-12 transition-transform" />
+                          Repositório GitHub
+                        </Button>
+                      </a>
+                    )}
+
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <Button
+                          variant="default"
+                          size="sm"
+                          className="text-xs h-9 px-3 group/btn"
+                          title="Ver projeto online"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform" />
+                        </Button>
+                      </a>
+                    )}
+                  </>
                 )}
               </div>
             </motion.div>

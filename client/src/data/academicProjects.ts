@@ -16,6 +16,7 @@ export interface AcademicProject {
   technologies: string[];
   githubUrl?: string;
   liveUrl?: string;
+  isInternalLink?: boolean;
 }
 
 export const academicSkillCategories = [
@@ -29,16 +30,42 @@ export const academicSkillCategories = [
 export const academicProjects: AcademicProject[] = [
   {
     id: "dev-movies",
-    title: "Dev movies - Filmes e Séries e animes",
+    title: "Menephyl Dev_Movies — Filmes, Séries & Animes",
     skillCategory: "Frontend & React (TypeScript/APIs)",
-    institution: "Dev club",
+    institution: "DevClub & Prática Contínua",
     badge: "React • TypeScript • API REST",
-    description: "Listagem de filmes, séries e animes por categoria, consumindo API e trazendo trailers de filmes em tempo real.",
-    acquiredSkills: ['Styled Components', 'Hooks', 'API REST', 'React Router', 'Manipulação de Formulários'],
-    academicResult: "Desenvolvimento de um front-end moderno e dinâmico, capaz de exibir informações detalhadas sobre filmes, séries e animes em tempo real.",
-    technologies: ['React', 'TypeScript', 'API REST'],
+    description: "Biblioteca dinâmica de filmes, séries e animes por categoria, consumindo API externa com trailers em tempo real e interface responsiva de alta resolução.",
+    acquiredSkills: ['Styled Components', 'Hooks Avançados', 'API REST Assíncrona', 'React Router', 'Manipulação de Filtros'],
+    academicResult: "Desenvolvimento de um front-end moderno e fluido, capaz de exibir informações detalhadas e streaming de trailers com baixíssima latência.",
+    technologies: ['React', 'TypeScript', 'API REST', 'Vite'],
     githubUrl: "https://github.com/Menephyl/dev_movies",
     liveUrl: "https://dev-movies-three.vercel.app/",
+  },
+  {
+    id: "cadastro-usuarios-crud",
+    title: "Cadastro de Usuários Full-Stack (CRUD REST)",
+    skillCategory: "Lógica de Programação & DOM",
+    institution: "Engenharia de Software Prática",
+    badge: "CRUD Completo • REST API",
+    description: "API e interface web completas para cadastros utilizando métodos REST (GET, PATCH, PUT, DELETE), validação rigorosa de schemas e persistência de dados.",
+    acquiredSkills: ['Arquitetura RESTful', 'Métodos HTTP (GET, PATCH, PUT, DELETE)', 'Validação de Dados', 'Persistência & Tratamento de Erros'],
+    academicResult: "Construção de uma esteira robusta de ponta a ponta com endpoints type-safe e formulários reativos sem falhas de estado.",
+    technologies: ['Node.js', 'Express', 'React', 'REST API', 'JavaScript'],
+    githubUrl: "https://github.com/Menephyl/cadastrousuarios",
+    liveUrl: "https://cadastrousuarios-preview.vercel.app/",
+  },
+  {
+    id: "agregador-exercicios",
+    title: "Agregador de Links de Exercícios",
+    skillCategory: "Frontend & React (TypeScript/APIs)",
+    institution: "Acervo Técnico Pessoal",
+    badge: "Para mim nada é à toa • Repositório Vivo",
+    description: "Central interativa e rota dedicada contendo todos os exercícios, desafios algorítmicos e projetos práticos que consolidaram minha evolução como desenvolvedor.",
+    acquiredSkills: ['Algoritmos & Lógica Pura', 'Estruturas de Dados', 'Evolução Técnica Contínua', 'Versionamento com Git'],
+    academicResult: "Mapeamento integral e transparente de toda a bagagem prática de código construída ao longo da trajetória.",
+    technologies: ['React', 'TypeScript', 'Wouter', 'Tailwind CSS'],
+    liveUrl: "/exercicios",
+    isInternalLink: true,
   },
   {
     id: "cardapio-dinamico",

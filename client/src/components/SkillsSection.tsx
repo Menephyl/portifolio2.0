@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, memo, useMemo } from "react";
 import { Zap, ShieldCheck, Database, Bot, TrendingUp, Layers } from "lucide-react";
+import TechnologicalOrganism from "./TechnologicalOrganism";
 
 // Categorias Estratégicas: Valor Comercial Primeiro, Stacks Consolidadas Depois
 const SKILL_PILLARS = [
@@ -78,7 +79,7 @@ function SkillsSection() {
   const pillars = useMemo(() => SKILL_PILLARS, []);
 
   return (
-    <section id="skills" ref={ref} className="py-24 bg-[#030712] relative overflow-hidden border-t border-[#00D2FF]/10">
+    <section id="skills" ref={ref} className="py-24 bg-background relative overflow-hidden border-t border-border transition-colors duration-300">
       {/* Background Glows e Profundidade */}
       <div className="absolute top-1/4 left-0 w-[500px] h-[500px] bg-[#00D2FF]/5 blur-[160px] rounded-full pointer-events-none" />
       <div className="absolute bottom-1/4 right-0 w-[500px] h-[500px] bg-[#F59E0B]/5 blur-[160px] rounded-full pointer-events-none" />
@@ -91,20 +92,23 @@ function SkillsSection() {
           transition={{ duration: 0.55 }}
           className="text-center mb-16 sm:mb-20"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0A1124] border border-[#00D2FF]/30 text-[#00D2FF] text-xs font-mono font-semibold mb-4 shadow-[0_0_15px_rgba(0,210,255,0.15)]">
-            <Zap className="w-3.5 h-3.5 text-[#00D2FF]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-[#0A1124] border border-[#0284C7]/30 dark:border-[#00D2FF]/30 text-[#0284C7] dark:text-[#00D2FF] text-xs font-mono font-semibold mb-4 shadow-[0_0_15px_rgba(0,210,255,0.15)]">
+            <Zap className="w-3.5 h-3.5 text-[#0284C7] dark:text-[#00D2FF]" />
             <span>ARQUITETURA DE VALOR & ENGENHARIA DE SOFTWARE</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#E2E8F0] mb-4">
-            Habilidades & <span className="bg-gradient-to-r from-[#00D2FF] to-[#F59E0B] bg-clip-text text-transparent">Arquitetura Estratégica</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#E2E8F0] mb-4">
+            Habilidades & <span className="bg-gradient-to-r from-[#0284C7] dark:from-[#00D2FF] to-[#D97706] dark:to-[#F59E0B] bg-clip-text text-transparent">Arquitetura Estratégica</span>
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-[#00D2FF] to-[#F59E0B] mx-auto rounded-full mb-6" />
+          <div className="w-24 h-1 bg-gradient-to-r from-[#0284C7] dark:from-[#00D2FF] to-[#D97706] dark:to-[#F59E0B] mx-auto rounded-full mb-6" />
 
-          <p className="text-base sm:text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-[#334155] dark:text-slate-300 max-w-3xl mx-auto leading-relaxed">
             Abordagem <strong>Valor Primeiro, Técnica Depois</strong>: não vendo ferramentas soltas; projeto a solução exata para eliminar gargalos comerciais, blindar sistemas e multiplicar o faturamento.
           </p>
         </motion.div>
+
+        {/* Organismo Tecnológico / Constelação Interativa */}
+        <TechnologicalOrganism />
 
         {/* Grid dos 4 Pilares */}
         <div className="grid md:grid-cols-2 gap-8 lg:gap-10">
@@ -114,47 +118,47 @@ function SkillsSection() {
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ delay: 0.15 + index * 0.1, duration: 0.5 }}
-              className="group bg-[#0A1124]/90 border border-slate-800/80 hover:border-[#00D2FF]/40 rounded-2xl p-6 sm:p-8 backdrop-blur-xl transition-all duration-300 hover:shadow-2xl hover:shadow-[#00D2FF]/5 flex flex-col justify-between"
+              className="group bg-white dark:bg-[#0A1124]/90 border border-slate-200 dark:border-slate-800/80 hover:border-[#0284C7]/50 dark:hover:border-[#00D2FF]/40 rounded-2xl p-6 sm:p-8 backdrop-blur-xl transition-all duration-300 shadow-sm dark:shadow-none hover:shadow-2xl dark:hover:shadow-[#00D2FF]/5 flex flex-col justify-between"
             >
               <div>
                 {/* Cabeçalho do Pilar */}
                 <div className="flex items-center gap-3.5 mb-5">
-                  <div className="w-12 h-12 rounded-xl bg-[#00D2FF]/10 border border-[#00D2FF]/30 flex items-center justify-center text-[#00D2FF] shadow-[0_0_15px_rgba(0,210,255,0.2)]">
+                  <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-[#00D2FF]/10 border border-[#0284C7]/30 dark:border-[#00D2FF]/30 flex items-center justify-center text-[#0284C7] dark:text-[#00D2FF] shadow-[0_0_15px_rgba(0,210,255,0.2)]">
                     <pillar.icon className="w-6 h-6" />
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-[#E2E8F0] group-hover:text-[#00D2FF] transition-colors">
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#0F172A] dark:text-[#E2E8F0] group-hover:text-[#0284C7] dark:group-hover:text-[#00D2FF] transition-colors">
                     {pillar.title}
                   </h3>
                 </div>
 
                 {/* Bloco 1: O Gargalo Comercial (Valor Primeiro) */}
-                <div className="mb-4 p-4 rounded-xl bg-red-950/20 border border-red-900/30">
-                  <span className="text-[11px] font-mono font-bold text-red-400 uppercase tracking-wider block mb-1">
+                <div className="mb-4 p-4 rounded-xl bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900/30">
+                  <span className="text-[11px] font-mono font-bold text-red-600 dark:text-red-400 uppercase tracking-wider block mb-1">
                     ⚠️ Gargalo Operacional / Risco de Lucro:
                   </span>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#334155] dark:text-slate-300 leading-relaxed">
                     {pillar.businessProblem}
                   </p>
                 </div>
 
                 {/* Bloco 2: A Solução de Engenharia */}
-                <div className="mb-4 p-4 rounded-xl bg-[#030712]/70 border border-slate-800">
-                  <span className="text-[11px] font-mono font-bold text-[#00D2FF] uppercase tracking-wider block mb-1">
+                <div className="mb-4 p-4 rounded-xl bg-slate-50 dark:bg-[#030712]/70 border border-slate-200 dark:border-slate-800">
+                  <span className="text-[11px] font-mono font-bold text-[#0284C7] dark:text-[#00D2FF] uppercase tracking-wider block mb-1">
                     ⚙️ Solução Arquitetural Aplicada:
                   </span>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#334155] dark:text-slate-300 leading-relaxed">
                     {pillar.businessSolution}
                   </p>
                 </div>
 
                 {/* Bloco 3: Impacto Financeiro / ROI */}
-                <div className="mb-6 p-3.5 rounded-xl bg-[#F59E0B]/10 border border-[#F59E0B]/30 flex items-start gap-2.5">
-                  <TrendingUp className="w-4 h-4 text-[#F59E0B] shrink-0 mt-0.5" />
+                <div className="mb-6 p-3.5 rounded-xl bg-amber-50 dark:bg-[#F59E0B]/10 border border-amber-200 dark:border-[#F59E0B]/30 flex items-start gap-2.5">
+                  <TrendingUp className="w-4 h-4 text-[#B45309] dark:text-[#F59E0B] shrink-0 mt-0.5" />
                   <div>
-                    <span className="text-[11px] font-mono font-bold text-[#F59E0B] uppercase tracking-wider block">
+                    <span className="text-[11px] font-mono font-bold text-[#B45309] dark:text-[#F59E0B] uppercase tracking-wider block">
                       Retorno Sobre Investimento (ROI):
                     </span>
-                    <p className="text-xs font-medium text-slate-200">
+                    <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">
                       {pillar.roiImpact}
                     </p>
                   </div>
@@ -162,8 +166,8 @@ function SkillsSection() {
               </div>
 
               {/* Bloco 4: Stacks Tecnológicas Rigorosamente Preservadas */}
-              <div className="pt-4 border-t border-slate-800/80">
-                <span className="text-[11px] font-mono text-slate-400 block mb-2.5 uppercase tracking-wider">
+              <div className="pt-4 border-t border-slate-200 dark:border-slate-800/80">
+                <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 block mb-2.5 uppercase tracking-wider">
                   Arsenal Técnico Implementado:
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -172,8 +176,8 @@ function SkillsSection() {
                       key={tech.name}
                       className={`px-2.5 py-1 text-xs rounded-lg font-medium transition-all duration-200 ${
                         tech.highlight
-                          ? "bg-[#00D2FF]/15 border border-[#00D2FF]/40 text-[#00D2FF] shadow-[0_0_8px_rgba(0,210,255,0.15)]"
-                          : "bg-slate-900 border border-slate-700/60 text-slate-300 hover:border-slate-500"
+                          ? "bg-[#0284C7]/10 dark:bg-[#00D2FF]/15 border border-[#0284C7]/40 dark:border-[#00D2FF]/40 text-[#0284C7] dark:text-[#00D2FF] shadow-sm"
+                          : "bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700/60 text-slate-700 dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-500"
                       }`}
                     >
                       {tech.name}

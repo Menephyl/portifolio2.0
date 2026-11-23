@@ -22,11 +22,13 @@ export interface RealProject {
 }
 
 export const realProjects: RealProject[] = [
-  // PROJETOS EM DESTAQUE PRINCIPAL VALIDADO EM PRODUÇÃO
+  // ==========================================
+  // TOP 4 — PROJETOS EM DESTAQUE PRINCIPAL
+  // ==========================================
   {
     id: 3,
-    title: "A Plataforma Prime Team",
-    description: "Ecossistema SaaS da software house com dashboard interativo, métricas corporativas e captação B2B (+300% engajamento).",
+    title: "Plataforma PrimeTeam",
+    description: "Sistema Full-Stack da startup de programação, automações e consultoria em TI com dashboard corporativo e captação B2B.",
     longDescription: "Dashboard corporativo dinâmico que centraliza serviços, vitrine tecnológica, gestão de leads e esteira de desenvolvimento de software em um único ambiente escalável.",
     image: "/assets/primeTeam.png",
     tags: ["SaaS", "Dashboard", "B2B", "Gestão"],
@@ -37,6 +39,134 @@ export const realProjects: RealProject[] = [
     featured: true,
     businessResult: "+300% de engajamento corporativo e canal estruturado para captação de clientes B2B de alto ticket.",
     developerSkills: ["Design System Corporativo B2B", "Dashboard em React 19", "Métricas & Gestão de Leads", "Performance de Renderização"]
+  },
+  {
+    id: 201,
+    title: "Delivery Gourmet",
+    description: "Site de delivery gourmet com cardápio interativo, seleção de adicionais em tempo real e fechamento direto via WhatsApp.",
+    longDescription: "Plataforma desenhada para alta conversão gastronômica, oferecendo experiência de compra ultra-rápida, cardápio categorizado e fechamento dinâmico sem fricção.",
+    image: "/assets/cardapiodigital.png",
+    tags: ["Delivery", "Gastronomia", "E-Commerce", "Checkout"],
+    category: "Captação & Vendas de Alta Conversão",
+    technologies: ["React", "TypeScript", "Tailwind CSS", "WhatsApp API"],
+    liveUrl: "https://delivery-gourmet.vercel.app/",
+    githubUrl: "https://github.com/Menephyl",
+    featured: true,
+    businessResult: "Aceleração de pedidos em até 60% e fechamento direto no WhatsApp sem comissões abusivas.",
+    developerSkills: ["Cardápio Dinâmico", "Cálculo de Preço em Tempo Real", "UX Mobile-First"]
+  },
+  {
+    id: 205,
+    title: "CRM TypeScript Full Stack",
+    description: "Sistema multifuncional para gerenciamento de leads, acompanhamento de funil comercial e controle analítico de clientes.",
+    longDescription: "Aplicação web de CRM desenvolvida para organizar a operação comercial de ponta a ponta: cadastro de contatos, pipeline de vendas por etapas, relatórios de conversão e painel gerencial em TypeScript.",
+    image: "/assets/crm.png",
+    tags: ["CRM", "Full Stack", "TypeScript", "Funil de Vendas", "Dashboard"],
+    category: "Sistemas & Gestão Operacional",
+    technologies: ["React", "TypeScript", "Node.js", "Express", "Tailwind CSS"],
+    liveUrl: "https://crm-codex-alpha.vercel.app/",
+    githubUrl: "https://github.com/Menephyl/crm-codex",
+    featured: true,
+    businessResult: "Centralização da base de contatos, eliminação de gargalos no follow-up e aumento comprovado na taxa de conversão do funil de vendas.",
+    developerSkills: ["Arquitetura Full Stack de CRM", "Modelagem de Dados e Funil Comercial", "Dashboard Analítico com Métricas"]
+  },
+  {
+    id: 202,
+    title: "NamiBurguer — Sistema Full-Stack",
+    description: "Sistema de hamburgueria Full-Stack com cardápio digital, controle de comandas, checkout integrado e painel operacional.",
+    longDescription: "Ecossistema completo para hamburguerias artesanais que integra cardápio para o cliente final, esteira de produção para a cozinha e gestão simplificada de pedidos.",
+    image: "/assets/andamento01.png",
+    tags: ["Hamburgueria", "Full-Stack", "Em Desenvolvimento"],
+    category: "Sistemas & Gestão Operacional",
+    technologies: ["React", "TypeScript", "Node.js", "PostgreSQL", "Tailwind CSS"],
+    liveUrl: "#",
+    githubUrl: "https://github.com/Menephyl",
+    featured: true,
+    businessResult: "Agilidade operacional de cozinha e autonomia total de vendas com cardápio próprio.",
+    developerSkills: ["Modelagem de Pedidos", "Esteira de Comandas", "Componentes Reutilizáveis"]
+  },
+
+  // ==========================================
+  // TOP 3 — PROJETOS EM ANDAMENTO
+  // ==========================================
+  {
+    id: 175,
+    title: "Parking Ops — Enterprise .NET Tech",
+    description: "Sistema enterprise de gestão e controle automatizado de estacionamentos em C# (.NET) e arquitetura de microsserviços.",
+    longDescription: "Plataforma corporativa com regras de tarifação dinâmica, tolerância a falhas, emissão fiscal e orquestração de microsserviços em containers.",
+    image: "/assets/andamento03.jpg",
+    tags: ["C#", ".NET", "Kubernetes", "Em Andamento"],
+    category: "Sistemas & Gestão Operacional",
+    technologies: ["C# (.NET)", "ASP.NET Core", "Kubernetes", "Docker", "PostgreSQL"],
+    liveUrl: "https://github.com/Menephyl/ParkingOps-Enterprise-.NET",
+    githubUrl: "https://github.com/Menephyl/ParkingOps-Enterprise-.NET",
+    featured: true,
+    businessResult: "Capacidade de processar dezenas de milhares de transações simultâneas de cancela com 99.99% de disponibilidade.",
+    developerSkills: ["C# Corporativo & Orientação a Objetos", "Microsserviços em .NET", "Containers Kubernetes"]
+  },
+  {
+    id: 1,
+    title: "Brazukas Delivery — Ecossistema Completo",
+    description: "Ecossistema full-stack de food delivery para eliminação de taxas abusivas de marketplaces (Cliente, Lojista e Motoboy).",
+    longDescription: "Solução completa que atende clientes no cardápio, cozinhas no controle de comandas e motoboys no despacho, com arquitetura própria e zero dependência de plataformas terceiras.",
+    image: "/assets/BrazukasDelivery.png",
+    tags: ["Delivery", "Full-Stack", "Em Andamento"],
+    category: "Sistemas & Gestão Operacional",
+    technologies: ["React", "TypeScript", "Node.js", "MySQL", "Tailwind CSS"],
+    liveUrl: "https://brazukas-delivery2.vercel.app/",
+    githubUrl: "https://github.com/Menephyl/brazukas_delivery",
+    featured: true,
+    businessResult: "Economia de até 27% em taxas de comissão por pedido e controle 100% autônomo da base de clientes e faturamento.",
+    developerSkills: ["Arquitetura Full-Stack End-to-End", "Modelagem Relacional MySQL", "Comunicação tRPC Type-Safe"]
+  },
+  {
+    id: 647,
+    title: "App Poppo Live — Streaming & Interação",
+    description: "Plataforma mobile-first estilo TikTok/Poppo com salas ao vivo, interação em tempo real, compra de moedas e conversão direta em PIX.",
+    longDescription: "Aplicação de live-streaming e engajamento social que permite usuários assistirem transmissões ao vivo, interagirem por chat em tempo real, enviarem presentes digitais e monetizarem através da conversão de moedas virtuais em pagamentos instantâneos via PIX.",
+    image: "/assets/applive-moedas.png",
+    tags: ["Live Streaming", "PIX", "Social", "Em Andamento"],
+    category: "Plataformas SaaS & Métricas",
+    technologies: ["React", "TypeScript", "Node.js", "WebSockets", "Gateway PIX"],
+    liveUrl: "#",
+    githubUrl: "https://github.com/Menephyl",
+    featured: true,
+    businessResult: "Modelo de monetização direta de criadores via microtransações e saque automatizado via PIX.",
+    developerSkills: ["Streaming em Tempo Real", "WebSockets & Eventos Assíncronos", "Integração Financeira PIX", "Modelagem de Moeda Virtual"]
+  },
+
+  // ==========================================
+  // DEMAIS PROJETOS DO PORTFÓLIO & CATALOGO GERAL
+  // ==========================================
+  {
+    id: 190,
+    title: "Dev Burguer 2.0 — Sistema Full-Stack",
+    description: "Sistema completo de hamburgueria com atendimento inteligente de bot, checkout e painel de cozinha em tempo real.",
+    longDescription: "Aplicação completa que conecta o cliente a um fluxo automatizado de pedidos com integração de bots e tela de expedição sincronizada.",
+    image: "/assets/cardapio2.png",
+    tags: ["Hamburgueria", "Full-Stack", "Bot", "Checkout"],
+    category: "Sistemas & Gestão Operacional",
+    technologies: ["React", "TypeScript", "Node.js", "Express", "MongoDB"],
+    liveUrl: "https://devburguer-preview.vercel.app/",
+    githubUrl: "https://github.com/Menephyl/devburguer",
+    featured: false,
+    businessResult: "Automação total da entrada de pedidos e redução do tempo de atendimento de 8min para 45s.",
+    developerSkills: ["Integração de Chatbots", "Painel de Cozinha em Tempo Real", "Banco de Dados NoSQL"]
+  },
+  {
+    id: 191,
+    title: "Menephyl DevBills — Gestão Financeira",
+    description: "Plataforma de gestão financeira pessoal e empresarial para controle de fluxo de caixa, despesas fixas e DRE.",
+    longDescription: "Sistema analítico para controle de despesas e receitas, com categorização dinâmica, projeções orçamentárias e gráficos de saúde financeira.",
+    image: "/assets/painelmonitoriamento.png",
+    tags: ["Financeiro", "DRE", "Dashboard", "SaaS"],
+    category: "Plataformas SaaS & Métricas",
+    technologies: ["React", "TypeScript", "Tailwind CSS", "Recharts"],
+    liveUrl: "https://devbills-preview.vercel.app/",
+    githubUrl: "https://github.com/Menephyl/devbills",
+    featured: false,
+    businessResult: "Visibilidade em tempo real dos lucros líquidos e redução de 90% no atraso de contas.",
+    developerSkills: ["Gráficos Analíticos com Recharts", "Modelagem Financeira", "Dashboard Responsivo"]
   },
   {
     id: 101,
