@@ -202,10 +202,25 @@ function HeroSection() {
             initial={{ opacity: 1 }}
             exit={{ opacity: 0, scale: 1.04 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#030712] text-[#E2E8F0] px-4 backdrop-blur-3xl"
+            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#030712] text-[#E2E8F0] px-4 backdrop-blur-3xl overflow-hidden"
           >
+            {/* Full-Bleed GIFER 8FLR Background (Máxima Dimensão Possível) */}
+            <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100vw] h-[177.5vw] min-h-[100vh] min-w-[56.34vh] opacity-55">
+                <iframe
+                  src="https://gifer.com/embed/8FLR"
+                  title="Background Energizado"
+                  width="100%"
+                  height="100%"
+                  className="w-full h-full border-0 pointer-events-none"
+                  allowFullScreen
+                />
+              </div>
+              <div className="absolute inset-0 bg-[#030712]/55 backdrop-blur-[1px]" />
+            </div>
+
             {/* Holographic HUD Grid Frame */}
-            <div className="absolute inset-0 bg-[radial-gradient(#00D2FF_1px,transparent_1px)] [background-size:24px_24px] opacity-10 pointer-events-none" />
+            <div className="absolute inset-0 bg-[radial-gradient(#00D2FF_1px,transparent_1px)] [background-size:24px_24px] opacity-10 pointer-events-none z-0" />
 
             <div className="relative z-10 max-w-md w-full bg-[#0A1124]/90 border border-[#00D2FF]/30 rounded-2xl p-6 sm:p-8 shadow-[0_0_50px_rgba(0,210,255,0.15)] backdrop-blur-2xl text-center">
               {/* Header HUD */}
@@ -338,8 +353,22 @@ function HeroSection() {
 
       {/* Sticky Container 100dvh com o Scrollytelling (Linha 222 resolvida: h-[100dvh] sem conflito) */}
       <div className="sticky top-0 h-[100dvh] w-full overflow-hidden flex items-center justify-center z-10">
-        {/* Background Video (Átomo 60FPS com Keyint 1 e Áudio) */}
+        {/* Background Video (Átomo 60FPS com Keyint 1 e Áudio) + GIFER 8FLR Full-Bleed */}
         <div className="absolute inset-0 w-full h-full z-0 overflow-hidden bg-[#030712]">
+          {/* GIFER 8FLR Atmosférico no Fundo da Home (Máxima Dimensão) */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-35 mix-blend-screen">
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100vw] h-[177.5vw] min-h-[100vh] min-w-[56.34vh]">
+              <iframe
+                src="https://gifer.com/embed/8FLR"
+                title="Hero Background 8FLR"
+                width="100%"
+                height="100%"
+                className="w-full h-full border-0 pointer-events-none"
+                allowFullScreen
+              />
+            </div>
+          </div>
+
           {/* Fallback visual contínuo (Poster exato no fundo imediato para blindar contra qualquer frame preto) */}
           <img
             src="/hero-poster.jpg"

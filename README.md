@@ -5,7 +5,7 @@
 ![Backend](https://img.shields.io/badge/Backend-tRPC_%2B_Express-9333EA?style=for-the-badge&logo=trpc)
 ![Database](https://img.shields.io/badge/Database-MySQL_%2B_Drizzle-00758F?style=for-the-badge&logo=mysql)
 
-Bem-vindo ao repositório do meu portfólio pessoal de última geração. Esta é uma aplicação **Full-Stack moderna**, desenvolvida para demonstrar competências avançadas em **Engenharia de Software**, **AI Engineering**, e **Web Design de Alta Performance**.
+Bem-vindo ao repositório do meu portfólio pessoal de última geração. Esta é uma aplicação **Full-Stack moderna**, desenvolvida para demonstrar competências avançadas em **Engenharia de Software**, **AI Engineering**, e **Web Design de- Alta Performance**.
 
 ---
 

@@ -5,11 +5,17 @@ import { Code2, Rocket, Users, GraduationCap, Building2, Terminal, ShieldCheck, 
 import { Button } from "@/components/ui/button";
 import { useSound } from "@/contexts/SoundContext";
 
-const ABOUT_PHOTOS = [
-  { src: "/assets/yan2.png", alt: "Yan Menephyl — Tech Lead & Engenheiro de Software", label: "Tech Lead & CEO" },
-  { src: "/assets/yan3.png", alt: "Yan Menephyl — Arquitetura de Sistemas & IA", label: "Arquitetura & IA" },
-  { src: "/assets/y4.png", alt: "Yan Menephyl — Consultoria Comercial & Liderança", label: "Consultoria Comercial" },
-  { src: "/yan-profile.webp", alt: "Yan Menephyl — Trajetória e Visão", label: "Estratégia de Negócios" },
+const ABOUT_PHOTOS: Array<{
+  type?: "image" | "iframe";
+  src: string;
+  alt: string;
+  label: string;
+}> = [
+  { type: "iframe", src: "https://gifer.com/embed/8FLR", alt: "Yan Menephyl — Energia & Movimento", label: "Core Visual" },
+  { type: "image", src: "/assets/yan2.png", alt: "Yan Menephyl — Tech Lead & Engenheiro de Software", label: "Tech Lead & CEO" },
+  { type: "image", src: "/assets/yan3.png", alt: "Yan Menephyl — Arquitetura de Sistemas & IA", label: "Arquitetura & IA" },
+  { type: "image", src: "/assets/y4.png", alt: "Yan Menephyl — Consultoria Comercial & Liderança", label: "Consultoria Comercial" },
+  { type: "image", src: "/yan-profile.webp", alt: "Yan Menephyl — Trajetória e Visão", label: "Estratégia de Negócios" },
 ];
 
 // Valores Estratégicos com Foco em Retorno e Robustez
@@ -171,16 +177,43 @@ function AboutSection() {
               {/* Contêiner do Carrossel de Fotos com Transição Direita -> Esquerda */}
               <div className="relative rounded-2xl overflow-hidden border border-[#00D2FF]/30 bg-[#0A1124] shadow-2xl aspect-[4/5] flex items-center justify-center">
                 <AnimatePresence mode="wait">
-                  <motion.img
-                    key={photoIndex}
-                    src={ABOUT_PHOTOS[photoIndex].src}
-                    alt={ABOUT_PHOTOS[photoIndex].alt}
-                    initial={{ opacity: 0, x: 70 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -70 }}
-                    transition={{ duration: 0.45, ease: "easeInOut" }}
-                    className="w-full h-full object-cover object-top"
-                  />
+                  {ABOUT_PHOTOS[photoIndex].type === "iframe" ? (
+                    <motion.div
+                      key={photoIndex}
+                      initial={{ opacity: 0, x: 70 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -70 }}
+                      transition={{ duration: 0.45, ease: "easeInOut" }}
+                      className="relative w-full h-full overflow-hidden bg-[#030712] pointer-events-none"
+                    >
+                      <div
+                        style={{ paddingTop: "177.500%", position: "relative" }}
+                        className="w-full top-1/2 -translate-y-1/2"
+                      >
+                        <iframe
+                          src={ABOUT_PHOTOS[photoIndex].src}
+                          title={ABOUT_PHOTOS[photoIndex].alt}
+                          width="100%"
+                          height="100%"
+                          style={{ position: "absolute", top: 0, left: 0 }}
+                          frameBorder="0"
+                          allowFullScreen
+                          className="pointer-events-none"
+                        />
+                      </div>
+                    </motion.div>
+                  ) : (
+                    <motion.img
+                      key={photoIndex}
+                      src={ABOUT_PHOTOS[photoIndex].src}
+                      alt={ABOUT_PHOTOS[photoIndex].alt}
+                      initial={{ opacity: 0, x: 70 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -70 }}
+                      transition={{ duration: 0.45, ease: "easeInOut" }}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  )}
                 </AnimatePresence>
 
                 {/* Badge de Especialidade / Papel */}
