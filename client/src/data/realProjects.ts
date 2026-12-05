@@ -23,37 +23,52 @@ export interface RealProject {
 
 export const realProjects: RealProject[] = [
   // ==========================================
-  // TOP 4 — PROJETOS EM DESTAQUE PRINCIPAL
+  // TOP 4 — PROJETOS EM DESTAQUE PRINCIPAL (MAIOR STACK & MAIOR ROI)
   // ==========================================
   {
-    id: 3,
-    title: "Plataforma PrimeTeam",
-    description: "Sistema Full-Stack da startup de programação, automações e consultoria em TI com dashboard corporativo e captação B2B.",
-    longDescription: "Dashboard corporativo dinâmico que centraliza serviços, vitrine tecnológica, gestão de leads e esteira de desenvolvimento de software em um único ambiente escalável.",
-    image: "/assets/primeTeam.png",
-    tags: ["SaaS", "Dashboard", "B2B", "Gestão"],
-    category: "Plataformas SaaS & Métricas",
-    technologies: ["React 19", "TypeScript", "Tailwind CSS", "Node.js"],
-    liveUrl: "https://a-plataforma-prime-team.vercel.app/",
-    githubUrl: "https://github.com/Menephyl",
+    id: 301,
+    title: "Azure File Portal — React + .NET + Worker Queue",
+    description: "Arquitetura Cloud Enterprise unindo React, C# (.NET), Azure Blob Storage, filas assíncronas (Worker Queue) e pipeline CI/CD no Azure DevOps.",
+    longDescription: "Ecossistema corporativo de processamento assíncrono em nuvem: upload seguro para Azure Blob Storage, processamento em background via Worker Queue com monitoramento de status em tempo real e esteira automatizada de CI/CD no Azure DevOps.",
+    image: "/assets/andamento03.jpg",
+    tags: ["C#", ".NET", "Azure", "CI/CD", "Worker Queue"],
+    category: "Sistemas & Gestão Operacional",
+    technologies: ["React", "C# (.NET)", "Azure Blob Storage", "Worker Queue", "Azure DevOps CI/CD"],
+    liveUrl: "https://github.com/Menephyl/-Azure-File-Portal-React-.NET-Azure-Blob-",
+    githubUrl: "https://github.com/Menephyl/File-Processing-Worker-Queue-Status-no-Portal-",
     featured: true,
-    businessResult: "+300% de engajamento corporativo e canal estruturado para captação de clientes B2B de alto ticket.",
-    developerSkills: ["Design System Corporativo B2B", "Dashboard em React 19", "Métricas & Gestão de Leads", "Performance de Renderização"]
+    businessResult: "Processamento paralelo sem travar o usuário, zero perda de arquivos em picos de acesso e deploy contínuo automatizado.",
+    developerSkills: ["Arquitetura Cloud Azure", "Filas Assíncronas & Workers", "CI/CD no Azure DevOps", "Integração React + .NET"]
   },
   {
-    id: 201,
-    title: "Delivery Gourmet",
-    description: "Site de delivery gourmet com cardápio interativo, seleção de adicionais em tempo real e fechamento direto via WhatsApp.",
-    longDescription: "Plataforma desenhada para alta conversão gastronômica, oferecendo experiência de compra ultra-rápida, cardápio categorizado e fechamento dinâmico sem fricção.",
-    image: "/assets/cardapiodigital.png",
-    tags: ["Delivery", "Gastronomia", "E-Commerce", "Checkout"],
-    category: "Captação & Vendas de Alta Conversão",
-    technologies: ["React", "TypeScript", "Tailwind CSS", "WhatsApp API"],
-    liveUrl: "https://delivery-gourmet.vercel.app/",
-    githubUrl: "https://github.com/Menephyl",
+    id: 1,
+    title: "Brazukas Delivery — Plataforma Completa",
+    description: "Ecossistema full-stack de food delivery para eliminação de taxas abusivas de marketplaces (Cliente, Lojista e Motoboy).",
+    longDescription: "Solução completa que atende clientes no cardápio, cozinhas no controle de comandas e motoboys no despacho, com arquitetura própria e zero dependência de plataformas terceiras.",
+    image: "/assets/BrazukasDelivery.png",
+    tags: ["Delivery", "Full-Stack", "E-Commerce", "Admin"],
+    category: "Sistemas & Gestão Operacional",
+    technologies: ["React", "TypeScript", "Node.js", "MySQL", "tRPC", "Tailwind CSS"],
+    liveUrl: "https://brazukas-delivery2.vercel.app/",
+    githubUrl: "https://github.com/Menephyl/brazukas_delivery",
     featured: true,
-    businessResult: "Aceleração de pedidos em até 60% e fechamento direto no WhatsApp sem comissões abusivas.",
-    developerSkills: ["Cardápio Dinâmico", "Cálculo de Preço em Tempo Real", "UX Mobile-First"]
+    businessResult: "Economia de até 27% em taxas de comissão por pedido e controle 100% autônomo da base de clientes e faturamento.",
+    developerSkills: ["Arquitetura Full-Stack End-to-End", "Modelagem Relacional MySQL", "Comunicação tRPC Type-Safe", "Fluxos de Checkout"]
+  },
+  {
+    id: 101,
+    title: "Salão SaaS — Assinaturas Recorrentes & Stripe",
+    description: "Plataforma SaaS de agendamento online e clube de fidelidade por assinatura recorrente para salões de beleza e barbearias.",
+    longDescription: "Ecossistema client-facing que permite aos clientes agendarem horários em tempo real, escolherem profissionais e assinarem planos mensais com renovação automática via Stripe, reduzindo faltas e garantindo faturamento previsível.",
+    image: "/assets/salaovitrine.png",
+    tags: ["SaaS", "Assinatura", "Stripe", "Agendamento"],
+    category: "Plataformas SaaS & Métricas",
+    technologies: ["React", "TypeScript", "Node.js", "Stripe", "Tailwind CSS"],
+    liveUrl: "https://salao-sass-para-clientes.vercel.app/",
+    githubUrl: "https://github.com/Menephyl/salao-sass-para-clientes",
+    featured: true,
+    businessResult: "Receita recorrente previsível (MRR) via clube de assinaturas e redução de 70% nas faltas de agendamentos.",
+    developerSkills: ["Modelagem de Assinaturas Recorrentes", "Gateway de Pagamento Stripe", "Agendamento em Tempo Real"]
   },
   {
     id: 205,
@@ -71,19 +86,49 @@ export const realProjects: RealProject[] = [
     developerSkills: ["Arquitetura Full Stack de CRM", "Modelagem de Dados e Funil Comercial", "Dashboard Analítico com Métricas"]
   },
   {
-    id: 202,
-    title: "NamiBurguer — Sistema Full-Stack",
-    description: "Sistema de hamburgueria Full-Stack com cardápio digital, controle de comandas, checkout integrado e painel operacional.",
-    longDescription: "Ecossistema completo para hamburguerias artesanais que integra cardápio para o cliente final, esteira de produção para a cozinha e gestão simplificada de pedidos.",
-    image: "/assets/andamento01.png",
-    tags: ["Hamburgueria", "Full-Stack", "Em Desenvolvimento"],
-    category: "Sistemas & Gestão Operacional",
-    technologies: ["React", "TypeScript", "Node.js", "PostgreSQL", "Tailwind CSS"],
-    liveUrl: "#",
-    githubUrl: "https://github.com/Menephyl",
-    featured: true,
-    businessResult: "Agilidade operacional de cozinha e autonomia total de vendas com cardápio próprio.",
-    developerSkills: ["Modelagem de Pedidos", "Esteira de Comandas", "Componentes Reutilizáveis"]
+    id: 3,
+    title: "Plataforma PrimeTeam",
+    description: "Sistema Full-Stack da startup de programação, automações e consultoria em TI com dashboard corporativo e captação B2B.",
+    longDescription: "Dashboard corporativo dinâmico que centraliza serviços, vitrine tecnológica, gestão de leads e esteira de desenvolvimento de software em um único ambiente escalável.",
+    image: "/assets/primeTeam.png",
+    tags: ["SaaS", "Dashboard", "B2B", "Gestão"],
+    category: "Plataformas SaaS & Métricas",
+    technologies: ["React 19", "TypeScript", "Tailwind CSS", "Node.js"],
+    liveUrl: "https://a-plataforma-prime-team.vercel.app/",
+    githubUrl: "https://github.com/Menephyl/Prime-team-page-",
+    featured: false,
+    businessResult: "+300% de engajamento corporativo e canal estruturado para captação de clientes B2B de alto ticket.",
+    developerSkills: ["Design System Corporativo B2B", "Dashboard em React 19", "Métricas & Gestão de Leads", "Performance de Renderização"]
+  },
+  {
+    id: 302,
+    title: "CopilotMed — Assistente Médico & API",
+    description: "Plataforma Full-Stack voltada para apoio clínico com inteligência artificial, integrando frontend reativo e API dedicada.",
+    longDescription: "Sistema médico composto por interface web e backend dedicado (copilotMed_api) para agilizar triagens, organização de prontuários e suporte inteligente à rotina clínica.",
+    image: "/assets/painelmonitoriamento.png",
+    tags: ["Saúde", "IA", "Full-Stack", "API"],
+    category: "Automação & Atendimento com IA",
+    technologies: ["React", "TypeScript", "Node.js", "OpenAI API", "Tailwind CSS"],
+    liveUrl: "https://github.com/Menephyl/copilotMed",
+    githubUrl: "https://github.com/Menephyl/copilotMed_api",
+    featured: false,
+    businessResult: "Redução expressiva no tempo de triagem e organização clínica com apoio de IA.",
+    developerSkills: ["Integração Frontend + API Dedicada", "Fluxos de IA Aplicada à Saúde", "Arquitetura Limpa"]
+  },
+  {
+    id: 303,
+    title: "Tradutor IA — Processamento Inteligente",
+    description: "Aplicação web de tradução instantânea potencializada por inteligência artificial com interface fluida e responsiva.",
+    longDescription: "Ferramenta inteligente para tradução contextual em múltiplos idiomas utilizando modelos de linguagem, projetada para agilidade e precisão semântica.",
+    image: "/assets/image.png",
+    tags: ["IA", "Tradutor", "Automação"],
+    category: "Automação & Atendimento com IA",
+    technologies: ["JavaScript", "React", "OpenAI / LLM API", "Tailwind CSS"],
+    liveUrl: "https://github.com/Menephyl/tradutor-ia",
+    githubUrl: "https://github.com/Menephyl/tradutor-ia",
+    featured: false,
+    businessResult: "Eliminação de barreiras de idioma em atendimentos e documentos comerciais em segundos.",
+    developerSkills: ["Consumo de APIs de IA", "UX Instantânea", "Tratamento Assíncrono"]
   },
 
   // ==========================================
@@ -169,21 +214,6 @@ export const realProjects: RealProject[] = [
     developerSkills: ["Gráficos Analíticos com Recharts", "Modelagem Financeira", "Dashboard Responsivo"]
   },
   {
-    id: 101,
-    title: " Salão de beleza SASS — Área do Cliente & Assinaturas",
-    description: "Plataforma de agendamento online e clube de fidelidade por assinatura para salões de beleza e barbearias.",
-    longDescription: "Ecossistema client-facing que permite aos clientes agendarem horários em tempo real, escolherem profissionais e assinarem planos mensais com renovação automática, reduzindo faltas e garantindo faturamento previsível. Salão SaaS é um sistema para agendamento de serviços em salões de beleza e barbearias. Com ele, os clientes podem agendar serviços em tempo real, escolher profissionais e assinar planos mensais com renovação automática, reduzindo faltas e garantindo faturamento previsível.",
-    image: "/assets/salaovitrine.png",
-    tags: ["SaaS", "Assinatura", "Agendamento", "Clube VIP"],
-    category: "Plataformas SaaS & Métricas",
-    technologies: ["React", "TypeScript", "Tailwind CSS", "Node.js", "Stripe"],
-    liveUrl: "https://salao-sass-para-clientes.vercel.app/",
-    githubUrl: "https://github.com/Menephyl",
-    featured: true,
-    businessResult: "Previsibilidade de receita recorrente (MRR) via clube de assinaturas e redução de 70% no no-show de agendamentos.",
-    developerSkills: ["Modelagem de Assinaturas Recorrentes", "Agendamento em Tempo Real", "UX Mobile-First Fluida"]
-  },
-  {
     id: 102,
     title: "Salão SaaS — Painel Administrativo & PDV",
     description: "Sistema completo de gestão com agenda multithread, frente de caixa (PDV), controle de comissões e DRE.",
@@ -197,21 +227,6 @@ export const realProjects: RealProject[] = [
     featured: true,
     businessResult: "Eliminação total de erros manuais no repasse de comissões e redução de 15 horas semanais no fechamento contábil.",
     developerSkills: ["Painel Administrativo Completo", "Frente de Caixa (PDV)", "Cálculo de Comissões Automatizado", "Relatórios Financeiros"]
-  },
-  {
-    id: 1,
-    title: "Brazukas Delivery — Plataforma Completa",
-    description: "Ecossistema full-stack de food delivery para eliminação de taxas abusivas de marketplaces (Cliente, Lojista e Motoboy).",
-    longDescription: "Solução completa que atende clientes no cardápio, cozinhas no controle de comandas e motoboys no despacho, com arquitetura própria e zero dependência de plataformas terceiras.",
-    image: "/assets/BrazukasDelivery.png",
-    tags: ["Delivery", "Full-Stack", "E-Commerce", "Admin"],
-    category: "Sistemas & Gestão Operacional",
-    technologies: ["React", "TypeScript", "Node.js", "MySQL", "Tailwind CSS"],
-    liveUrl: "https://brazukas-delivery2.vercel.app/",
-    githubUrl: "https://github.com/Menephyl/brazukas_delivery",
-    featured: true,
-    businessResult: "Economia de até 27% em taxas de comissão por pedido e controle 100% autônomo da base de clientes e faturamento. Lucro por percentual similar ao ifood",
-    developerSkills: ["Arquitetura Full-Stack End-to-End", "Modelagem Relacional MySQL", "Comunicação tRPC Type-Safe", "Fluxos de Checkout"]
   },
   {
     id: 103,
