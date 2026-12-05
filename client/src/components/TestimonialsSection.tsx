@@ -110,7 +110,8 @@ function TestimonialsSection() {
           {/* Nav Buttons Premium */}
           <button
             onClick={scrollPrev}
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 md:-translate-x-12 w-14 h-14 rounded-2xl bg-black/40 backdrop-blur-xl border border-white/10 flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300 shadow-2xl z-10 group"
+            className="glass-btn absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 md:-translate-x-12 w-14 h-14 rounded-2xl bg-white/75 dark:bg-[#0A1124]/75 border border-slate-300 dark:border-[#00D2FF]/25 flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300 shadow-2xl z-10 group cursor-pointer"
+            aria-label="Depoimento anterior"
           >
             <svg className="w-6 h-6 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -118,7 +119,8 @@ function TestimonialsSection() {
           </button>
           <button
             onClick={scrollNext}
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 md:translate-x-12 w-14 h-14 rounded-2xl bg-black/40 backdrop-blur-xl border border-white/10 flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300 shadow-2xl z-10 group"
+            className="glass-btn absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 md:translate-x-12 w-14 h-14 rounded-2xl bg-white/75 dark:bg-[#0A1124]/75 border border-slate-300 dark:border-[#00D2FF]/25 flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300 shadow-2xl z-10 group cursor-pointer"
+            aria-label="Próximo depoimento"
           >
             <svg className="w-6 h-6 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -135,7 +137,7 @@ function TestimonialsSection() {
         >
           <a
             href="#contact"
-            className="group relative inline-flex items-center gap-3 px-8 py-4 bg-primary text-primary-foreground font-bold rounded-2xl transition-all duration-300 shadow-xl shadow-primary/20 hover:shadow-primary/40 hover:-translate-y-1 overflow-hidden"
+            className="glass-btn group relative inline-flex items-center gap-3 px-8 py-4 bg-primary/90 text-primary-foreground border border-white/20 font-bold rounded-2xl transition-all duration-300 shadow-xl shadow-primary/20 hover:shadow-primary/40 hover:-translate-y-1 overflow-hidden"
           >
             <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
             <span className="relative z-10">Solicitar Orçamento</span>

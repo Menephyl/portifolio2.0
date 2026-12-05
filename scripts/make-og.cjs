@@ -5,6 +5,7 @@ const ffmpeg = 'c:/Real_projects/portifolio2.0/node_modules/.pnpm/ffmpeg-static@
 const inputPoster = 'c:/Real_projects/portifolio2.0/client/public/hero-poster.jpg';
 const inputDevClub = 'c:/Real_projects/portifolio2.0/client/public/assets/devclub.png';
 const outputPng = 'c:/Real_projects/portifolio2.0/client/public/og-preview.png';
+const outputJpg = 'c:/Real_projects/portifolio2.0/client/public/og-preview.jpg';
 const fontSegoe = 'C:/Windows/Fonts/segoeuib.ttf';
 const fontEscaped = fontSegoe.replace(/\\/g, '/').replace(/:/g, '\\:');
 
@@ -44,3 +45,7 @@ const cmd = `"${ffmpeg}" -y -i "${inputPoster}" -i "${inputDevClub}" -filter_com
 console.log('Running FFmpeg OG generation with DevClub logo...');
 execSync(cmd, { stdio: 'inherit' });
 console.log('SUCCESS! Created:', outputPng);
+
+const cmdJpg = `"${ffmpeg}" -y -i "${outputPng}" -q:v 3 "${outputJpg}"`;
+execSync(cmdJpg, { stdio: 'inherit' });
+console.log('SUCCESS! Created WhatsApp-optimized JPG:', outputJpg, fs.statSync(outputJpg).size, 'bytes');

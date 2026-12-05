@@ -3,6 +3,7 @@ import { useInView } from "framer-motion";
 import { useRef, memo, useMemo } from "react";
 import { Zap, ShieldCheck, Database, Bot, TrendingUp, Layers } from "lucide-react";
 import TechnologicalOrganism from "./TechnologicalOrganism";
+import SavingsCalculator from "./SavingsCalculator";
 
 // Categorias Estratégicas: Valor Comercial Primeiro, Stacks Consolidadas Depois
 const SKILL_PILLARS = [
@@ -188,6 +189,9 @@ function SkillsSection() {
             </motion.div>
           ))}
         </div>
+
+        {/* Simulador Prático de Economia em Linguagem Simples */}
+        <SavingsCalculator />
       </div>
     </section>
   );

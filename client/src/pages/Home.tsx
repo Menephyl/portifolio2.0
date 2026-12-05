@@ -13,6 +13,7 @@ import Footer from "@/components/Footer";
 import Immersive3DBackground from "@/components/Immersive3DBackground";
 import { PrimeAssistantWidget } from "@/components/PrimeAssistantWidget";
 import AmbientAudio from "@/components/AmbientAudio";
+import SmartLeadModal from "@/components/SmartLeadModal";
 
 export default function Home() {
   return (
@@ -34,6 +35,7 @@ export default function Home() {
       </main>
       <Footer />
       <PrimeAssistantWidget />
+      <SmartLeadModal />
     </div>
   );
 }

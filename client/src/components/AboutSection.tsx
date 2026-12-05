@@ -225,14 +225,14 @@ function AboutSection() {
                 {/* Controles de Navegação */}
                 <button
                   onClick={prevPhoto}
-                  className="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-[#030712]/75 border border-slate-700 hover:border-[#00D2FF] text-slate-200 hover:text-[#00D2FF] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 backdrop-blur-sm cursor-pointer"
+                  className="glass-btn absolute left-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-[#030712]/70 border border-[#00D2FF]/30 hover:border-[#00D2FF] text-slate-200 hover:text-[#00D2FF] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 cursor-pointer"
                   aria-label="Foto anterior"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   onClick={nextPhoto}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-[#030712]/75 border border-slate-700 hover:border-[#00D2FF] text-slate-200 hover:text-[#00D2FF] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 backdrop-blur-sm cursor-pointer"
+                  className="glass-btn absolute right-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-[#030712]/70 border border-[#00D2FF]/30 hover:border-[#00D2FF] text-slate-200 hover:text-[#00D2FF] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 cursor-pointer"
                   aria-label="Próxima foto"
                 >
                   <ChevronRight className="w-4 h-4" />

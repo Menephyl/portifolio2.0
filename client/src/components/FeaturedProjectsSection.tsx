@@ -100,7 +100,7 @@ export default function FeaturedProjectsSection() {
               {/* Desktop Nav Arrows */}
               <button
                 onClick={scrollPrev}
-                className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-5 lg:-translate-x-6 w-11 h-11 rounded-full bg-background border border-border items-center justify-center hover:bg-primary/10 hover:border-primary/50 transition-all duration-300 shadow-lg z-10"
+                className="glass-btn hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-5 lg:-translate-x-6 w-11 h-11 rounded-full bg-white/75 dark:bg-[#0A1124]/80 border border-slate-300 dark:border-[#00D2FF]/30 items-center justify-center hover:bg-primary/15 hover:border-primary/60 transition-all duration-300 shadow-lg z-10 cursor-pointer"
                 aria-label="Anterior"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -109,7 +109,7 @@ export default function FeaturedProjectsSection() {
               </button>
               <button
                 onClick={scrollNext}
-                className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-5 lg:translate-x-6 w-11 h-11 rounded-full bg-background border border-border items-center justify-center hover:bg-primary/10 hover:border-primary/50 transition-all duration-300 shadow-lg z-10"
+                className="glass-btn hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-5 lg:translate-x-6 w-11 h-11 rounded-full bg-white/75 dark:bg-[#0A1124]/80 border border-slate-300 dark:border-[#00D2FF]/30 items-center justify-center hover:bg-primary/15 hover:border-primary/60 transition-all duration-300 shadow-lg z-10 cursor-pointer"
                 aria-label="Próximo"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

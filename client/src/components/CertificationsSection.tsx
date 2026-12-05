@@ -1,8 +1,9 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef, useCallback, useState } from "react";
+import { useRef, useCallback, useState, useEffect } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { X, Search } from "lucide-react";
+import { useSound } from "@/contexts/SoundContext";
 
 const CERTIFICATES = [
   { id: 1, title: "Certificado C#", src: "/assets/01-CertificadoCS.png" },
@@ -22,6 +23,9 @@ export default function CertificationsSection() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [selectedImg, setSelectedImg] = useState<string | null>(null);
+  const { playHoverTick, playClickConfirm } = useSound();
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
 
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,
@@ -29,8 +33,36 @@ export default function CertificationsSection() {
     slidesToScroll: 1,
   });
 
-  const scrollPrev = useCallback(() => emblaApi && emblaApi.scrollPrev(), [emblaApi]);
-  const scrollNext = useCallback(() => emblaApi && emblaApi.scrollNext(), [emblaApi]);
+  useEffect(() => {
+    if (!emblaApi) return;
+    setScrollSnaps(emblaApi.scrollSnapList());
+    const onSelect = () => setSelectedIndex(emblaApi.selectedScrollSnap());
+    onSelect();
+    emblaApi.on("select", onSelect);
+    emblaApi.on("reInit", onSelect);
+    return () => {
+      emblaApi.off("select", onSelect);
+      emblaApi.off("reInit", onSelect);
+    };
+  }, [emblaApi]);
+
+  const scrollPrev = useCallback(() => {
+    playClickConfirm();
+    emblaApi?.scrollPrev();
+  }, [emblaApi, playClickConfirm]);
+
+  const scrollNext = useCallback(() => {
+    playClickConfirm();
+    emblaApi?.scrollNext();
+  }, [emblaApi, playClickConfirm]);
+
+  const scrollTo = useCallback(
+    (idx: number) => {
+      playClickConfirm();
+      emblaApi?.scrollTo(idx);
+    },
+    [emblaApi, playClickConfirm]
+  );
 
   return (
     <section id="certifications" ref={ref} className="py-20 bg-background/60 backdrop-blur-sm relative overflow-hidden">
@@ -100,28 +132,49 @@ export default function CertificationsSection() {
           {/* Nav Buttons Desktop */}
           <button
             onClick={scrollPrev}
-            className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-6 lg:-translate-x-10 w-11 h-11 rounded-full bg-black/50 backdrop-blur-xl border border-white/10 items-center justify-center hover:bg-primary transition-all duration-300 shadow-lg z-20 group"
+            onMouseEnter={() => playHoverTick()}
+            className="glass-btn hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-6 lg:-translate-x-10 w-11 h-11 rounded-full bg-white/75 dark:bg-[#0A1124]/75 border border-slate-300 dark:border-[#00D2FF]/30 items-center justify-center hover:bg-primary hover:text-white transition-all duration-300 shadow-lg z-20 group cursor-pointer"
             aria-label="Anterior"
           >
-            <svg className="w-5 h-5 text-white group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-5 h-5 text-[#0F172A] dark:text-white group-hover:text-white group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
           </button>
           <button
             onClick={scrollNext}
-            className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-6 lg:translate-x-10 w-11 h-11 rounded-full bg-black/50 backdrop-blur-xl border border-white/10 items-center justify-center hover:bg-primary transition-all duration-300 shadow-lg z-20 group"
+            onMouseEnter={() => playHoverTick()}
+            className="glass-btn hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-6 lg:translate-x-10 w-11 h-11 rounded-full bg-white/75 dark:bg-[#0A1124]/75 border border-slate-300 dark:border-[#00D2FF]/30 items-center justify-center hover:bg-primary hover:text-white transition-all duration-300 shadow-lg z-20 group cursor-pointer"
             aria-label="Próximo"
           >
-            <svg className="w-5 h-5 text-white group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-5 h-5 text-[#0F172A] dark:text-white group-hover:text-white group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
           </button>
 
+          {/* Indicadores Dinâmicos de Progresso */}
+          {scrollSnaps.length > 1 && (
+            <div className="flex justify-center items-center gap-1.5 mt-6">
+              {scrollSnaps.map((_, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => scrollTo(idx)}
+                  onMouseEnter={() => playHoverTick()}
+                  aria-label={`Certificado ${idx + 1}`}
+                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                    selectedIndex === idx
+                      ? "w-7 bg-gradient-to-r from-[#0284C7] dark:from-[#00D2FF] to-[#F59E0B]"
+                      : "w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400"
+                  }`}
+                />
+              ))}
+            </div>
+          )}
+
           {/* Mobile Swipe Buttons */}
-          <div className="flex md:hidden justify-center items-center gap-4 mt-6">
+          <div className="flex md:hidden justify-center items-center gap-4 mt-4">
             <button
               onClick={scrollPrev}
-              className="w-9 h-9 rounded-full bg-card border border-border flex items-center justify-center shadow"
+              className="glass-btn w-9 h-9 rounded-full bg-white/80 dark:bg-[#0A1124]/80 border border-border flex items-center justify-center shadow"
               aria-label="Anterior"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -131,7 +184,7 @@ export default function CertificationsSection() {
             <span className="text-xs text-muted-foreground">Deslize para navegar</span>
             <button
               onClick={scrollNext}
-              className="w-9 h-9 rounded-full bg-card border border-border flex items-center justify-center shadow"
+              className="glass-btn w-9 h-9 rounded-full bg-white/80 dark:bg-[#0A1124]/80 border border-border flex items-center justify-center shadow"
               aria-label="Próximo"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

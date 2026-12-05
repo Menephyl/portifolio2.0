@@ -44,7 +44,7 @@ export default function Header() {
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-[#030712]/85 backdrop-blur-xl border-b border-slate-200 dark:border-[#00D2FF]/15 transition-colors duration-300 shadow-sm dark:shadow-none">
+    <header className="glass-bar fixed top-0 left-0 right-0 z-50 border-b transition-colors duration-300">
       <nav className="container mx-auto px-4 sm:px-6 py-3">
         <div className="flex items-center justify-between">
           {/* Logo & DevClub Official Partner Badge */}
@@ -118,7 +118,7 @@ export default function Header() {
                 scrollToSection("about");
               }}
               onMouseEnter={() => playHoverTick()}
-              className="hidden sm:flex group relative items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-[#0A1124]/90 border border-slate-300 dark:border-slate-700/80 hover:border-[#0284C7] dark:hover:border-[#00D2FF]/50 text-slate-700 dark:text-slate-300 hover:text-[#0284C7] dark:hover:text-[#00D2FF] transition-all duration-300 text-xs shadow-sm overflow-hidden"
+              className="glass-btn hidden sm:flex group relative items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100/75 dark:bg-[#0A1124]/75 border border-slate-300 dark:border-[#00D2FF]/25 hover:border-[#0284C7] dark:hover:border-[#00D2FF]/60 text-slate-700 dark:text-slate-300 hover:text-[#0284C7] dark:hover:text-[#00D2FF] transition-all duration-300 text-xs shadow-sm overflow-hidden"
               title="Personal Dancer"
             >
               <span className="text-base select-none">🕺</span>

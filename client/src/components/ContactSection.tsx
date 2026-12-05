@@ -134,7 +134,7 @@ export default function ContactSection() {
             
             <button 
               onClick={() => setShowForm(false)}
-              className="group flex items-center gap-2 text-primary/80 hover:text-white transition-all duration-300 text-sm font-semibold mb-8 bg-background/40 hover:bg-primary/20 px-5 py-2.5 rounded-xl border border-primary/20 hover:border-primary/50 backdrop-blur-sm shadow-lg"
+              className="glass-btn group flex items-center gap-2 text-primary/90 hover:text-white transition-all duration-300 text-sm font-semibold mb-8 bg-background/50 hover:bg-primary/25 px-5 py-2.5 rounded-xl border border-primary/25 hover:border-primary/60 shadow-lg cursor-pointer"
             >
               <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
               Voltar para Opções

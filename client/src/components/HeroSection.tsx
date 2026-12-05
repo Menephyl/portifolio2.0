@@ -5,6 +5,7 @@ import { Typewriter } from "./ui/typewriter";
 import { memo, useCallback, useState, useEffect, useRef } from "react";
 import { useSound } from "@/contexts/SoundContext";
 import { soundEngine } from "@/lib/soundEngine";
+import { openSmartLeadModal } from "./SmartLeadModal";
 
 function HeroSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -313,7 +314,7 @@ function HeroSection() {
                     <button
                       onClick={() => handleSelectExperience(true)}
                       onMouseEnter={() => playHoverTick()}
-                      className="flex items-center justify-center gap-2 px-4 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#D97706] text-[#030712] font-bold text-xs sm:text-sm shadow-[0_0_20px_rgba(245,158,11,0.4)] hover:brightness-110 active:scale-95 transition-all cursor-pointer group"
+                      className="glass-btn flex items-center justify-center gap-2 px-4 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#D97706] text-[#030712] font-bold text-xs sm:text-sm shadow-[0_0_20px_rgba(245,158,11,0.4)] hover:brightness-110 active:scale-95 transition-all cursor-pointer group"
                     >
                       <Volume2 className="w-4 h-4 text-[#030712] group-hover:scale-110 transition-transform" />
                       <span>Entrar com som</span>
@@ -321,7 +322,7 @@ function HeroSection() {
                     <button
                       onClick={() => handleSelectExperience(false)}
                       onMouseEnter={() => playHoverTick()}
-                      className="flex items-center justify-center gap-2 px-4 py-2.5 sm:py-3 rounded-xl bg-[#0A1124] border border-[#00D2FF]/40 text-[#E2E8F0] hover:text-[#00D2FF] hover:border-[#00D2FF] hover:bg-[#00D2FF]/10 font-medium text-xs sm:text-sm active:scale-95 transition-all cursor-pointer"
+                      className="glass-btn flex items-center justify-center gap-2 px-4 py-2.5 sm:py-3 rounded-xl bg-[#0A1124]/75 border border-[#00D2FF]/40 text-[#E2E8F0] hover:text-[#00D2FF] hover:border-[#00D2FF] hover:bg-[#00D2FF]/15 font-medium text-xs sm:text-sm active:scale-95 transition-all cursor-pointer"
                     >
                       <VolumeX className="w-4 h-4 text-slate-400" />
                       <span>Prefiro sem som</span>
@@ -405,7 +406,7 @@ function HeroSection() {
         {scrollProgress < 0.65 && (
           <button
             onClick={handleSkipIntro}
-            className="absolute bottom-6 right-6 sm:bottom-8 sm:right-10 z-30 px-3.5 py-1.5 rounded-full bg-[#0A1124]/90 border border-[#00D2FF]/40 text-xs font-mono text-slate-200 hover:text-[#00D2FF] hover:border-[#00D2FF] backdrop-blur-md shadow-[0_0_15px_rgba(0,210,255,0.2)] transition-all duration-300 flex items-center gap-1.5 group cursor-pointer"
+            className="glass-btn absolute bottom-6 right-6 sm:bottom-8 sm:right-10 z-30 px-3.5 py-1.5 rounded-full bg-[#0A1124]/75 border border-[#00D2FF]/40 text-xs font-mono text-slate-200 hover:text-[#00D2FF] hover:border-[#00D2FF] transition-all duration-300 flex items-center gap-1.5 group cursor-pointer"
             title="Pular animação e ir direto para o conteúdo"
           >
             <span>Pular Intro</span>
@@ -521,10 +522,13 @@ function HeroSection() {
                 {/* Botão de Ação Primário em Âmbar */}
                 <Button
                   size="lg"
-                  onClick={() => scrollToSection("contact")}
+                  onClick={() => {
+                    playClickConfirm();
+                    openSmartLeadModal();
+                  }}
                   className="w-full sm:w-auto bg-[#F59E0B] hover:bg-[#F59E0B]/90 text-slate-950 font-bold px-7 sm:px-8 py-5 sm:py-6 text-sm sm:text-base rounded-xl shadow-lg shadow-[#F59E0B]/25 hover:shadow-[#F59E0B]/40 hover:-translate-y-0.5 transition-all duration-300"
                 >
-                  Solicitar Diagnóstico Comercial
+                  Solicitar Orçamento / Diagnóstico
                 </Button>
 
                 {/* Botão Secundário em Ciano */}
@@ -566,7 +570,9 @@ function HeroSection() {
                   href="https://github.com/Menephyl"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-11 h-11 rounded-lg bg-[#0A1124] border border-[#00D2FF]/20 flex items-center justify-center hover:bg-[#00D2FF]/15 hover:border-[#00D2FF] transition-all duration-300 group"
+                  onMouseEnter={() => playHoverTick()}
+                  onClick={() => playClickConfirm()}
+                  className="glass-btn w-11 h-11 rounded-lg bg-[#0A1124]/70 border border-[#00D2FF]/30 flex items-center justify-center hover:bg-[#00D2FF]/20 hover:border-[#00D2FF] transition-all duration-300 group"
                   aria-label="GitHub"
                 >
                   <Github className="w-5 h-5 text-slate-300 group-hover:text-[#00D2FF] transition-colors" />
@@ -575,7 +581,9 @@ function HeroSection() {
                   href="https://www.linkedin.com/in/yanisonelpereira"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-11 h-11 rounded-lg bg-[#0A1124] border border-[#00D2FF]/20 flex items-center justify-center hover:bg-[#00D2FF]/15 hover:border-[#00D2FF] transition-all duration-300 group"
+                  onMouseEnter={() => playHoverTick()}
+                  onClick={() => playClickConfirm()}
+                  className="glass-btn w-11 h-11 rounded-lg bg-[#0A1124]/70 border border-[#00D2FF]/30 flex items-center justify-center hover:bg-[#00D2FF]/20 hover:border-[#00D2FF] transition-all duration-300 group"
                   aria-label="LinkedIn"
                 >
                   <Linkedin className="w-5 h-5 text-slate-300 group-hover:text-[#00D2FF] transition-colors" />
@@ -584,7 +592,9 @@ function HeroSection() {
                   href="https://www.instagram.com/yan_menephyl_works"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-11 h-11 rounded-lg bg-[#0A1124] border border-[#00D2FF]/20 flex items-center justify-center hover:bg-[#00D2FF]/15 hover:border-[#00D2FF] transition-all duration-300 group"
+                  onMouseEnter={() => playHoverTick()}
+                  onClick={() => playClickConfirm()}
+                  className="glass-btn w-11 h-11 rounded-lg bg-[#0A1124]/70 border border-[#00D2FF]/30 flex items-center justify-center hover:bg-[#00D2FF]/20 hover:border-[#00D2FF] transition-all duration-300 group"
                   aria-label="Instagram"
                 >
                   <Instagram className="w-5 h-5 text-slate-300 group-hover:text-[#00D2FF] transition-colors" />
@@ -596,7 +606,7 @@ function HeroSection() {
                   download
                   onMouseEnter={() => playHoverTick()}
                   onClick={() => playClickConfirm()}
-                  className="flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-[#0A1124] border-2 border-[#0F172A] dark:border-slate-700 hover:border-[#0284C7] dark:hover:border-[#00D2FF]/60 hover:bg-slate-100 dark:hover:bg-[#00D2FF]/10 text-[#0F172A] dark:text-slate-200 hover:text-[#0284C7] dark:hover:text-[#00D2FF] font-semibold rounded-lg transition-all duration-300 group text-xs sm:text-sm ml-1 shadow-sm"
+                  className="glass-btn flex items-center gap-2 px-4 py-2.5 bg-white/80 dark:bg-[#0A1124]/75 border-2 border-[#0F172A] dark:border-[#00D2FF]/35 hover:border-[#0284C7] dark:hover:border-[#00D2FF] hover:bg-slate-100/80 dark:hover:bg-[#00D2FF]/15 text-[#0F172A] dark:text-slate-200 hover:text-[#0284C7] dark:hover:text-[#00D2FF] font-semibold rounded-lg transition-all duration-300 group text-xs sm:text-sm ml-1 shadow-sm"
                 >
                   <FileText className="w-4 h-4 text-[#0284C7] dark:text-[#00D2FF]" />
                   <span>Download CV</span>
